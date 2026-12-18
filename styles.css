@@ -68,45 +68,87 @@ body {
 .timer-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   margin-top: 5px;
+}
+
+/* Hide colons to match the flip-clock style */
+.colon {
+  display: none;
 }
 
 .time-unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .time-box {
-  min-width: 62px;
-  height: 78px;
-  padding: 0 10px;
+  position: relative;
+  min-width: 82px;
+  height: 92px;
+  padding: 0 12px;
   display: grid;
   place-items: center;
-  background: rgba(255, 250, 246, 0.72);
-  border: 2px solid #c97a63;
+  border: none;
   border-radius: 10px;
-  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  /* Two-tone baby pink for the top/bottom flap look */
+  background: linear-gradient(
+    to bottom,
+    #f9c6d4 0%,
+    #f7b8ca 49%,
+    #f2a7bd 51%,
+    #f5b2c5 100%
+  );
+  font-size: clamp(2.6rem, 4.5vw, 3.6rem);
   font-weight: 800;
-  color: #4a3b37;
-  letter-spacing: 1px;
+  color: #ffffff;
+  letter-spacing: -1px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 6px rgba(175, 90, 115, 0.25);
+  box-shadow:
+    0 8px 18px rgba(180, 95, 120, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+
+/* Horizontal split line across the middle */
+.time-box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: rgba(155, 75, 98, 0.28);
+  transform: translateY(-50%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Tiny side hinge dots */
+.time-box::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  right: 3px;
+  height: 6px;
+  transform: translateY(-50%);
+  background:
+    radial-gradient(circle at left center, rgba(140, 65, 88, 0.4) 2px, transparent 2.5px),
+    radial-gradient(circle at right center, rgba(140, 65, 88, 0.4) 2px, transparent 2.5px);
+  z-index: 2;
 }
 
 .time-label {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 1.4px;
-  color: #7c5e54;
+  letter-spacing: 1.5px;
+  color: #8f5667;
 }
 
-.colon {
-  font-size: 1.8rem;
-  font-weight: 800;
-  line-height: 78px;
-  color: #8c6d63;
-}
 
 .photo-collage {
   position: relative;
