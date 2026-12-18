@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="canvas">
+    <section class="scrapbook-card" aria-label="Birthday Countdown">
+      <!-- Left Column: Heading + Counter -->
+      <div class="left-panel">
+        <h1 class="script-title">
+          <span>Happy</span>
+          <span>Birthday</span>
+        </h1>
+
+        <div class="timer-row" id="countdown">
+          <div class="time-unit">
+            <div class="time-box" id="days">00</div>
+            <span class="time-label">DAYS</span>
+          </div>
+          <span class="colon">:</span>
+          <div class="time-unit">
+            <div class="time-box" id="hours">00</div>
+            <span class="time-label">HOURS</span>
+          </div>
+          <span class="colon">:</span>
+          <div class="time-unit">
+            <div class="time-box" id="minutes">00</div>
+            <span class="time-label">MINS</span>
+          </div>
+          <span class="colon">:</span>
+          <div class="time-unit">
+            <div class="time-box" id="seconds">00</div>
+            <span class="time-label">SECS</span>
+          </div>
+        </div>
+      </div><!-- end left-panel (this was missing) -->
+
+      <!-- Right Column: Tilted Photo Frames -->
+      <div class="photo-collage">
+        <figure class="polaroid polaroid-1">
+          <img src="images/current photo.jpg" alt="Memory 1" />
+        </figure>
+        <figure class="polaroid polaroid-2">
+          <img src="images/front photo.jpg" alt="Memory 2" />
+        </figure>
+        <figure class="polaroid polaroid-3">
+          <img src="images/photo with aunty.jpg" alt="Memory 3" />
+        </figure>
+      </div>
+
+      <!-- Bottom: Candles (spans full width) -->
+      <div class="cake-section">
+        <p class="candle-hint">Tap a candle to light it 🕯️ <span id="lit-count">0</span> / 26</p>
+        <div class="candles" id="candles"></div>
+        <p class="wish" id="wish" hidden>All 26 lit, make a wish! 🎂✨</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
