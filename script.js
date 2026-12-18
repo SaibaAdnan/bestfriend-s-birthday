@@ -38,7 +38,7 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 // ---------- Candles ----------
-const TOTAL_CANDLES = 26;
+const TOTAL_CANDLES = 27;
 const candlesEl = document.getElementById("candles");
 const litCountEl = document.getElementById("lit-count");
 const wishEl = document.getElementById("wish");
