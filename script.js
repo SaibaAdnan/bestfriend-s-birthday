@@ -59,3 +59,52 @@ function updateLitCount() {
   litCountEl.textContent = lit;
   wishEl.hidden = lit !== TOTAL_CANDLES;
 }
+
+// ---------- 4-corner peek monkey (2.5s visible, 2.5s hidden) ----------
+const MONKEY_SIDES = ["bottom-left", "bottom-right", "top-left", "top-right"];
+const monkeyEls = MONKEY_SIDES
+  .map((side) => document.querySelector(`.peek-monkey--${side}`))
+  .filter(Boolean);
+
+const STAY_MS = 2500;
+const HIDE_MS = 2500;
+const EXIT_MS = 350; // matches CSS transition duration
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+let sideIndex = 0;
+let monkeyTimer = null;
+
+function stopMonkeyCycle() {
+  clearTimeout(monkeyTimer);
+  monkeyTimer = null;
+  monkeyEls.forEach((monkey) => monkey.classList.remove("is-peeking"));
+}
+
+function runMonkeyCycle() {
+  if (monkeyEls.length === 0 || reducedMotionQuery.matches) return;
+
+  const el = monkeyEls[sideIndex % monkeyEls.length];
+  sideIndex += 1;
+
+  // Ensure only one corner monkey is active at a time
+  monkeyEls.forEach((monkey) => monkey.classList.remove("is-peeking"));
+  el.classList.add("is-peeking");
+
+  monkeyTimer = setTimeout(() => {
+    el.classList.remove("is-peeking");
+
+    monkeyTimer = setTimeout(() => {
+      runMonkeyCycle();
+    }, EXIT_MS + HIDE_MS);
+  }, STAY_MS);
+}
+
+reducedMotionQuery.addEventListener("change", (event) => {
+  if (event.matches) {
+    stopMonkeyCycle();
+  } else {
+    runMonkeyCycle();
+  }
+});
+
+runMonkeyCycle();

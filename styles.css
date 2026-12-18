@@ -536,3 +536,81 @@ body {
     font-size: 1.1rem;
   }
 }
+
+/* ---------- 4-corner peek monkey (2.5s visible, 2.5s hidden) ---------- */
+.peek-monkey {
+  position: fixed;
+  bottom: 0;
+  width: clamp(150px, 19vw, 260px);
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.peek-monkey img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 20px rgba(45, 25, 30, 0.24));
+}
+
+/* Hidden off the bottom corners */
+.peek-monkey--bottom-left {
+  left: -18px;
+  transform: translate3d(-25%, 115%, 0) rotate(16deg);
+}
+
+.peek-monkey--bottom-right {
+  right: -18px;
+  transform: translate3d(25%, 115%, 0) scaleX(-1) rotate(16deg);
+}
+
+/* Active peeking positions (bottom) */
+.peek-monkey--bottom-left.is-peeking {
+  opacity: 1;
+  transform: translate3d(0%, 10%, 0) rotate(12deg);
+}
+
+.peek-monkey--bottom-right.is-peeking {
+  opacity: 1;
+  transform: translate3d(0%, 10%, 0) scaleX(-1) rotate(12deg);
+}
+
+/* Hidden off the top corners (upside down) */
+.peek-monkey--top-left {
+  top: -18px;
+  left: -18px;
+  bottom: auto;
+  transform: translate3d(-25%, -115%, 0) rotate(164deg);
+}
+
+.peek-monkey--top-right {
+  top: -18px;
+  right: -18px;
+  bottom: auto;
+  transform: translate3d(25%, -115%, 0) scaleX(-1) rotate(164deg);
+}
+
+/* Active peeking positions (top, upside down) */
+.peek-monkey--top-left.is-peeking {
+  opacity: 1;
+  transform: translate3d(0%, -10%, 0) rotate(168deg);
+}
+
+.peek-monkey--top-right.is-peeking {
+  opacity: 1;
+  transform: translate3d(0%, -10%, 0) scaleX(-1) rotate(168deg);
+}
+
+@media (max-width: 760px) {
+  .peek-monkey {
+    width: clamp(110px, 30vw, 155px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek-monkey {
+    display: none;
+  }
+}
