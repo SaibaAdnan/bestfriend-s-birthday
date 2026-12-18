@@ -6,46 +6,55 @@
 
 body {
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: #e9dfd6;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* The background is now the full screen background */
+  background: url("images/pink_background.jpeg") center / cover no-repeat;
   font-family: "Plus Jakarta Sans", sans-serif;
+  overflow-x: hidden;
 }
 
 .canvas {
   width: 100%;
-  max-width: 960px;
+  max-width: 1200px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 30px;
 }
 
 .scrapbook-card {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
+  grid-template-columns: 1fr 1.25fr;
   align-items: center;
-  gap: 24px;
-  padding: 44px 36px;
-  border-radius: 16px;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(244, 166, 177, 0.25), transparent 32%),
-    radial-gradient(circle at 88% 22%, rgba(235, 145, 162, 0.25), transparent 35%),
-    radial-gradient(circle at 85% 85%, rgba(214, 175, 155, 0.25), transparent 35%),
-    linear-gradient(160deg, #e5dbd2 0%, #dcd0c5 100%);
-  box-shadow: 0 18px 40px rgba(45, 34, 28, 0.14);
-  overflow: hidden;
+  gap: 32px;
+  width: 100%;
+  /* No card background, border, or card box-shadow */
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
 }
 
 .left-panel {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 22px;
+  gap: 28px;
   z-index: 2;
+  padding-left: 20px; /* Moves content left slightly */
 }
 
 .title-wrap {
   width: 100%;
-  max-width: 420px;
+  max-width: 530px;     /* Increased size from 420px */
+  margin-top: 25px;     /* Moves it down a bit */
+  margin-left: -20px;   /* Shifts it left slightly */
 }
 
 .title-wrap img {
@@ -55,10 +64,12 @@ body {
   object-fit: contain;
 }
 
+/* Ensure countdown spacing stays proportionate */
 .timer-row {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
+  margin-top: 5px;
 }
 
 .time-unit {
@@ -334,5 +345,331 @@ body {
     left: 34%;
     transform: rotate(-2deg);
     z-index: 3;
+  }
+}
+
+/* ---------- Polaroid placement fix ---------- */
+@media (min-width: 761px) {
+  /* a fixed-size stage in the middle of the right half */
+  .scrapbook-card .photo-collage {
+    position: relative !important;
+    display: block !important;
+    width: 66vh !important;
+    height: 62vh !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    aspect-ratio: auto !important;
+    justify-self: center !important;
+    align-self: center !important;
+  }
+
+  .scrapbook-card .polaroid {
+    position: absolute !important;
+    width: 31vh !important;
+    margin: 0 !important;
+    grid-column: auto !important;
+  }
+
+  .scrapbook-card .polaroid img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 5 !important;
+    object-fit: cover !important;
+    object-position: 50% 25% !important;
+  }
+
+  /* selfie: top left, behind */
+  .scrapbook-card .polaroid-1 {
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: rotate(-4deg) !important;
+    z-index: 1;
+  }
+
+  /* baby photo: top right, a little lower */
+  .scrapbook-card .polaroid-2 {
+    top: 5vh !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    transform: rotate(5deg) !important;
+    z-index: 2;
+  }
+
+  /* aunty photo: bottom middle, in front of both */
+  .scrapbook-card .polaroid-3 {
+    bottom: 0 !important;
+    left: 17vh !important;
+    right: auto !important;
+    top: auto !important;
+    transform: rotate(-2deg) !important;
+    z-index: 3;
+  }
+}
+
+/* Aunty photo: lower and slightly right so the other two stay visible */
+@media (min-width: 761px) {
+  .scrapbook-card .polaroid-3 {
+    bottom: -10vh !important;
+    left: 22vh !important;
+  }
+}
+
+/* ---------- Stop scrolling on desktop ---------- */
+@media (min-width: 761px) {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    padding: 0 !important;
+  }
+
+  .canvas {
+    height: 100vh;
+    min-height: 0;
+    padding: 20px 30px;
+  }
+}
+
+/* ---------- Phone layout ---------- */
+@media (max-width: 760px) {
+  html,
+  body {
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body {
+    display: block;
+    padding: 0;
+  }
+
+  .canvas {
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 24px 16px 28px;
+  }
+
+  .scrapbook-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    row-gap: 28px;
+    height: auto;
+    padding: 0;
+  }
+
+  /* ----- title + countdown ----- */
+  .left-panel {
+    align-items: center;
+    padding: 0;
+    gap: 18px;
+    width: 100%;
+  }
+
+  .title-wrap {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .timer-row {
+    gap: 4px;
+    margin: 0;
+    justify-content: center;
+  }
+
+  .time-box {
+    min-width: 50px;
+    height: 62px;
+    padding: 0 6px;
+    font-size: 1.5rem;
+  }
+
+  .colon {
+    font-size: 1.4rem;
+    line-height: 62px;
+  }
+
+  .time-label {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+  }
+
+  /* ----- photos: small overlapping cluster ----- */
+  .scrapbook-card .photo-collage {
+    position: relative;
+    display: block;
+    width: min(100%, 340px);
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1 / 1.15;
+    margin: 0 auto;
+  }
+
+  .scrapbook-card .polaroid {
+    position: absolute;
+    width: 54%;
+    padding: 6px 6px 22px;
+    grid-column: auto;
+  }
+
+  .scrapbook-card .polaroid img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .scrapbook-card .polaroid::before {
+    top: -9px;
+    width: 46px;
+    height: 14px;
+  }
+
+  .scrapbook-card .polaroid-1 {
+    top: 0;
+    left: 0;
+    transform: rotate(-4deg);
+    z-index: 1;
+  }
+
+  .scrapbook-card .polaroid-2 {
+    top: 6%;
+    right: 0;
+    transform: rotate(5deg);
+    z-index: 2;
+  }
+
+  .scrapbook-card .polaroid-3 {
+    bottom: 0;
+    left: 22%;
+    transform: rotate(-2deg);
+    z-index: 3;
+  }
+
+  /* ----- candles: two tidy rows ----- */
+  .cake-section {
+    margin-top: 6px;
+  }
+
+  .candle-hint {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+
+  .candles {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 34px 5px;
+    padding: 34px 4px 0;
+  }
+
+  .candle {
+    width: 12px;
+    height: 40px;
+    justify-self: center;
+  }
+
+  .wish {
+    font-size: 1.2rem;
+  }
+}
+
+/* ---------- Phone: fit everything on one screen ---------- */
+@media (max-width: 760px) {
+  html,
+  body {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .canvas {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding: 12px 14px 14px;
+  }
+
+  .scrapbook-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: 0;
+    row-gap: 0;
+  }
+
+  /* title + countdown */
+  .left-panel {
+    gap: 1.5svh;
+  }
+
+  .title-wrap {
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .title-wrap img {
+    width: auto;
+    max-width: 100%;
+    height: 17svh;
+  }
+
+  .time-box {
+    min-width: 48px;
+    height: 56px;
+    font-size: 1.4rem;
+  }
+
+  .colon {
+    line-height: 56px;
+  }
+
+  /* photos: sized by screen height so they always fit */
+  .scrapbook-card .photo-collage {
+    flex: 0 0 auto;
+    width: min(100%, 36svh);
+    height: auto;
+    aspect-ratio: 1 / 1.15;
+    margin: 0 auto;
+  }
+
+  /* candles: two compact rows */
+  .cake-section {
+    width: 100%;
+    margin: 0;
+  }
+
+  .candle-hint {
+    font-size: 0.8rem;
+    margin-bottom: 0;
+  }
+
+  .candles {
+    gap: 28px 5px;
+    padding: 30px 4px 0;
+  }
+
+  .candle {
+    width: 10px;
+    height: 30px;
+  }
+
+  .wish {
+    margin-top: 6px;
+    font-size: 1.1rem;
   }
 }
